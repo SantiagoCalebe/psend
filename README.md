@@ -1,5 +1,8 @@
 # PSend
 
+<img width="929" height="1548" src="https://github.com/user-attachments/assets/88d6e193-b325-45dc-bf46-5f06c50f6373" />
+
+
 PSend is a lightweight, browser-based file sharing application that allows you to transfer files directly between devices using peer-to-peer technology.
 
 No accounts, no installations, just connect and share.
