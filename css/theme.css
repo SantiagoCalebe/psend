@@ -1,0 +1,244 @@
+/* OpenDB visual language: monochrome terminal, square frames, monospace. */
+:root[data-theme="dark"],
+body.dark {
+  --surface: #101010;
+  --muted: #a4a4a4;
+  --line: #565656;
+  --tint: #181818;
+  --primary: #eeeeee;
+  color: #dedede;
+  background: #101010;
+  font-family: Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+:root,
+body:not(.dark) {
+  --surface: #fafafa;
+  --muted: #565656;
+  --line: #aaa;
+  --tint: #eee;
+  --primary: #222;
+  color: #222;
+  background: #fafafa;
+  color-scheme: light;
+}
+header {
+  height: 58px;
+  margin: 29px 24px 0;
+  padding: 7px 18px;
+  border: 1px solid var(--muted);
+}
+.brand {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.brand-icon {
+  display: none;
+}
+.beta {
+  background: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+main {
+  max-width: none;
+  padding: 22px 24px;
+}
+.workspace {
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  gap: 22px;
+}
+.transfer-card,
+.pair-card {
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 540px;
+}
+.tabs,
+.dark .tabs {
+  background: transparent;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.tabs button {
+  border-radius: 0;
+  flex: 0 1 auto;
+  padding: 5px 22px;
+}
+.tabs button + button {
+  border-left: 1px solid var(--line);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--tint);
+  color: var(--primary);
+  box-shadow: none;
+}
+h2 {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.dropzone,
+.dark .dropzone {
+  border-radius: 0;
+  background: var(--surface);
+  border-color: var(--muted);
+  min-height: 300px;
+}
+.dropzone:hover,
+.dropzone.drag {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+.file-art {
+  filter: grayscale(1);
+}
+.dropzone .select-label {
+  background: var(--tint);
+  color: var(--primary);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.primary,
+.outlined,
+.icon-btn,
+.pin-input,
+dialog,
+.progress-box,
+.download,
+.file-row button,
+#toast {
+  border-radius: 0;
+}
+.primary {
+  background: var(--primary);
+  color: var(--surface);
+}
+.primary:disabled {
+  background: var(--tint);
+  color: var(--muted);
+}
+.status,
+.device-icon {
+  background: var(--tint);
+  color: var(--primary);
+  border-radius: 0;
+}
+.qr-wrap {
+  border-radius: 0;
+  border: 8px solid white;
+  padding: 3px;
+  width: 156px;
+  height: 156px;
+}
+.pin {
+  font-family: inherit;
+  font-weight: 400;
+}
+.pair-card .outlined {
+  margin-top: 12px;
+}
+.card-note {
+  margin-top: 26px;
+}
+.icon-btn {
+  border-color: var(--line);
+}
+.pin-input {
+  border-color: var(--muted);
+  font-family: inherit;
+}
+.file-row button {
+  background: var(--tint);
+}
+@media (max-width: 700px) {
+  header {
+    margin: 20px 14px 0;
+  }
+  main {
+    padding: 18px 14px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .transfer-card,
+  .pair-card {
+    min-height: 0;
+  }
+  .pair-card {
+    padding: 24px;
+  }
+  .dropzone {
+    min-height: 260px;
+  }
+}
+
+:root {
+  --mono: Consolas, "Liberation Mono", monospace;
+  --display: Georgia, serif;
+  font: 15px/1.35 var(--mono);
+}
+body,
+body.dark,
+button,
+input,
+textarea {
+  font-family: var(--mono);
+}
+.brand {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1;
+}
+h2 {
+  font-family: var(--mono);
+}
+button:not(:disabled):hover,
+button:not(:disabled):focus-visible {
+  background: var(--primary) !important;
+  color: var(--surface) !important;
+  border-color: var(--primary) !important;
+}
+button:not(:disabled):hover span,
+button:not(:disabled):hover strong,
+button:not(:disabled):focus-visible span,
+button:not(:disabled):focus-visible strong {
+  color: var(--surface) !important;
+}
+.dropzone:hover .select-label {
+  background: var(--surface);
+  color: var(--primary) !important;
+  border-color: var(--surface);
+}
+
+.send-reason,
+.sensitive-warning {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.sensitive-warning {
+  border: 1px solid var(--line);
+  padding: 12px;
+  color: var(--primary);
+  background: var(--tint);
+}
+.sensitive-tag {
+  border: 1px solid var(--line);
+  padding: 3px 5px;
+  color: var(--primary) !important;
+}
+.primary.send-unavailable {
+  background: var(--tint);
+  color: var(--primary);
+  border: 1px solid var(--line);
+}
+#dialogText {
+  overflow-wrap: anywhere;
+  max-height: 45vh;
+  overflow: auto;
+}

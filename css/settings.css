@@ -1,0 +1,224 @@
+#settingsDialog {
+  width: min(420px, calc(100% - 32px));
+}
+#settingsDialog select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 16px;
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--muted);
+  font: inherit;
+}
+.setting-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 26px;
+}
+.setting-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+#settingsDialog {
+  width: min(720px, calc(100% - 28px));
+  max-width: 720px;
+  max-height: 85dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--muted);
+}
+#settingsDialog[open] {
+  animation: settings-open 0.2s ease-out;
+}
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.settings-header h2 {
+  font-family: var(--display);
+  font-size: 32px;
+  margin-top: 9px;
+}
+.settings-kicker {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+.settings-header button {
+  font-size: 24px;
+  padding: 6px 14px;
+}
+.settings-nav {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 16px;
+  gap: 4px;
+}
+.settings-nav button {
+  padding: 10px 12px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+.settings-nav button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--surface);
+}
+.settings-body {
+  padding: 8px 24px 24px;
+  min-height: 340px;
+}
+.settings-body h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin: 26px 0 15px;
+}
+.settings-body p,
+.settings-body li {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.settings-body li {
+  margin: 9px 0;
+}
+.settings-body ol {
+  padding-left: 22px;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.setting-row label {
+  margin: 0;
+}
+.setting-row p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+.setting-row small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#settingsDialog .setting-row select {
+  width: 120px;
+  margin: 0;
+}
+.setting-row input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.settings-description {
+  font-size: 13px !important;
+}
+.settings-footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.about-wordmark {
+  font-family: var(--display);
+  font-size: 64px;
+  margin-top: 24px;
+}
+.settings-body summary {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 12px 0;
+}
+.settings-body details {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+}
+@keyframes settings-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 500px) {
+  .settings-header,
+  .settings-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .settings-nav {
+    padding: 6px;
+  }
+  .settings-nav button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .settings-footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .setting-row {
+    gap: 12px;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+}
+footer b,
+.features strong,
+.tip strong {
+  color: var(--muted);
+}
+.qr-wrap {
+  color: #565656;
+  background: #fff;
+}
+.dropzone:focus-visible .select-label {
+  background: var(--surface);
+  color: var(--primary) !important;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}

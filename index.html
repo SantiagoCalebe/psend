@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
+    <meta
+      name="description"
+      content="PSend: transfer files directly between devices with a PIN and QR code."
+    />
+    <title>PSend</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+  </head>
+  <body class="dark">
+    <header>
+      <a class="brand" href=""
+        ><span class="brand-icon">P</span>PSend<span class="beta">1.0</span></a
+      >
+      <div class="header-right">
+        <button class="outlined" id="settings" aria-haspopup="dialog">
+          Settings
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="workspace">
+        <section class="transfer-card">
+          <div class="tabs" role="tablist" aria-label="Transfer mode">
+            <button role="tab" aria-selected="true" id="sendTab">Send</button
+            ><button role="tab" aria-selected="false" id="receiveTab">
+              Receive
+            </button>
+          </div>
+          <div id="sendView">
+            <div class="section-title">
+              <h2>What are we sending?</h2>
+              <span>Any format</span>
+            </div>
+            <button class="dropzone" id="drop">
+              <div class="file-art">
+                <span class="paper back"></span
+                ><span class="paper front"><i></i><i></i><i></i></span
+                ><span class="plus">+</span>
+              </div>
+              <strong>Drop your files here</strong
+              ><span>or click to browse your device</span
+              ><span class="select-label">Select files</span></button
+            ><input type="file" id="files" multiple hidden />
+            <div id="fileList" class="file-list"></div>
+            <div class="send-bottom">
+              <span id="selection">No files selected</span
+              ><button class="primary" id="send" aria-describedby="sendReason">
+                Send files
+              </button>
+            </div>
+            <p id="sendReason" class="send-reason" role="status"></p>
+            <p
+              id="sensitiveWarning"
+              class="sensitive-warning"
+              role="status"
+              hidden
+            ></p>
+          </div>
+          <div id="receiveView" hidden>
+            <div class="section-title"><h2>Receive files.</h2></div>
+            <p>Enter the PIN shown on the sending device.</p>
+            <label for="remotePin">Pairing PIN</label
+            ><input
+              id="remotePin"
+              class="pin-input"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="9"
+              placeholder="0000 0000"
+            /><button class="primary full" id="connect">Connect device</button>
+            <div class="or">
+              or scan the sender’s QR code<br />with your phone camera
+            </div>
+          </div>
+          <div class="progress-box" id="progressBox" hidden>
+            <div>
+              <strong id="progressTitle">Transferring</strong
+              ><button id="cancel" class="text-btn">Cancel</button>
+            </div>
+            <progress id="progress" max="100" value="0"></progress
+            ><span id="progressText"></span>
+          </div>
+          <div id="downloads"></div>
+          <div class="card-note">
+            ♧ &nbsp; Your files are not stored on a server.
+          </div>
+        </section>
+        <aside>
+          <section class="pair-card">
+            <div class="pair-heading">
+              <span class="device-icon">▣</span>
+              <div>
+                <h2>Your device</h2>
+                <span id="device">This browser</span>
+              </div>
+              <span class="status" id="status">Connecting</span>
+            </div>
+            <div class="divider"></div>
+            <p>Share your PIN to connect</p>
+            <button id="copyPin" class="pin" title="Copy PIN" disabled>
+              •••• ••••
+            </button>
+            <div class="qr-wrap" id="qr">
+              <span>Preparing connection…</span>
+            </div>
+            <p class="qr-caption">
+              Or scan the QR code<br />on the other device
+            </p>
+            <button class="outlined" id="copyLink" disabled>
+              Copy connection link</button
+            ><button class="text-btn" id="retry" hidden>Try again</button>
+            <div class="session-note">PIN valid while this page stays open</div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="dialog-actions">
+        <button id="reject" class="outlined">Decline</button
+        ><button id="accept" class="primary">Accept</button>
+      </div>
+    </dialog>
+    <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="settings-header">
+        <div>
+          <span class="settings-kicker">PSEND / PREFERENCES</span>
+          <h2 id="settingsTitle">Settings</h2>
+        </div>
+        <button class="outlined" id="closeSettings" aria-label="Close settings">
+          ×
+        </button>
+      </div>
+      <nav class="settings-nav" aria-label="Settings sections">
+        <button data-section="general" aria-pressed="true">General</button
+        ><button data-section="help" aria-pressed="false">Help</button
+        ><button data-section="about" aria-pressed="false">About</button
+        ><button data-section="privacy" aria-pressed="false">Privacy</button
+        ><button data-section="terms" aria-pressed="false">Terms</button>
+      </nav>
+      <div class="settings-body">
+        <section id="panel-general">
+          <h3>Make it yours</h3>
+          <div class="setting-row">
+            <div>
+              <label for="appearance">Appearance</label>
+              <p>Choose your preferred contrast.</p>
+            </div>
+            <select id="appearance">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+          <label class="setting-row" for="reduceMotion"
+            ><span
+              >Reduce motion<small
+                >Keep transitions and animations still.</small
+              ></span
+            ><input type="checkbox" id="reduceMotion"
+          /></label>
+          <h3>Connection</h3>
+          <p id="connectionSummary" class="settings-description"></p>
+          <div class="settings-actions">
+            <button class="outlined" id="disconnect">Disconnect device</button
+            ><button class="outlined" id="newPin">Generate new PIN</button>
+          </div>
+          <p class="settings-description">
+            Connection requests and incoming files always require your approval.
+          </p>
+          <h3>Session data</h3>
+          <div class="setting-row">
+            <div>
+              <span>Received files</span>
+              <p id="downloadSummary">No received files.</p>
+            </div>
+            <button class="outlined" id="clearDownloads">Clear</button>
+          </div>
+          <p class="settings-description">
+            Clearing removes download links and releases their memory. Save your
+            files first.
+          </p>
+        </section>
+        <section id="panel-help" hidden>
+          <h3>From one device to another</h3>
+          <ol>
+            <li>Open PSend on both devices.</li>
+            <li>
+              Enter the other device’s PIN under Receive, or open its QR code
+              link.
+            </li>
+            <li>Accept the connection request on the other device.</li>
+            <li>
+              Select your files, press Send files, then accept the transfer on
+              the receiving device.
+            </li>
+            <li>Use the download links to save the received files.</li>
+          </ol>
+          <h3>Connection trouble?</h3>
+          <p>
+            Keep both tabs open and devices awake. Check the PIN, then try
+            another Wi-Fi network or hotspot. VPNs, firewalls and some NAT
+            configurations can prevent direct connections. A timeout alone does
+            not prove a network block.
+          </p>
+          <h3>Hosting the HTML</h3>
+          <p>
+            Publish this file on any HTTPS static host. There is no build step.
+            Internet access is required for PeerJS signaling and STUN. When
+            opened as a local file, use the PIN: local file links cannot be
+            opened on another device.
+          </p>
+          <h3>Limits</h3>
+          <p>
+            Up to 100 files per transfer, 256 MB per file. Received files remain
+            in browser memory until cleared or the tab closes. Large batches can
+            exhaust device memory. Interrupted transfers must be restarted.
+          </p>
+        </section>
+        <section id="panel-about" hidden>
+          <div class="about-wordmark">PSend</div>
+          <p class="settings-description">
+            Version 1.0 · Static web application
+          </p>
+          <p>
+            Direct file transfers with WebRTC, pairing by PIN or QR code, and
+            explicit connection approval.
+          </p>
+          <h3>Built with</h3>
+          <p>
+            PeerJS 1.5.5 · qrcode-generator 1.4.4<br />Redaction 50 typography ·
+            OpenDB visual reference
+          </p>
+          <p>
+            No installation, account system or file storage is built into PSend.
+            A hosting provider may require login or apply its own access rules.
+          </p>
+          <details>
+            <summary>Third-party credits</summary>
+            <p>
+              PeerJS and qrcode-generator are distributed under the MIT license.
+              Redaction is distributed under the SIL Open Font License. Their
+              license notices are embedded in the downloadable HTML.
+            </p>
+          </details>
+        </section>
+        <section id="panel-privacy" hidden>
+          <h3>Privacy &amp; data flow</h3>
+          <p>
+            Files travel over an encrypted WebRTC data channel between the
+            connected browsers. This version has no TURN relay configured and
+            does not upload file content to the signaling service.
+          </p>
+          <h3>Services involved</h3>
+          <p>
+            PeerJS Cloud coordinates the connection. Google STUN helps discover
+            network addresses. These services and the site host may process IP
+            addresses, connection metadata or service logs under their own
+            policies. PSend cannot control their retention.
+          </p>
+          <h3>On your device</h3>
+          <p>
+            Theme and motion preferences are saved in localStorage. Selected and
+            received files stay in browser memory during the session. Downloads
+            you save remain on your device. PSend includes no analytics or
+            advertising scripts.
+          </p>
+          <h3>Sharing</h3>
+          <p>
+            A PIN identifies a session; it is not proof of someone’s identity.
+            Only share it with intended recipients and approve requests you
+            expect. QR links include the PIN in the URL fragment. Recipients can
+            keep or share files you send.
+          </p>
+        </section>
+        <section id="panel-terms" hidden>
+          <h3>Terms of use</h3>
+          <p>
+            Use PSend only to send files you are authorized to share, with the
+            recipient’s consent. Do not use it to distribute malicious files,
+            infringe others’ rights or conduct unlawful activity.
+          </p>
+          <h3>Your responsibility</h3>
+          <p>
+            Check connection requests and file names before accepting. Keep
+            independent copies of important files. Receiving a file does not
+            establish that it is safe to open.
+          </p>
+          <h3>Availability</h3>
+          <p>
+            Connectivity depends on your browsers, networks and third-party
+            services. Transfer speed, availability and successful delivery are
+            not guaranteed. Confirm the downloaded files before deleting
+            originals.
+          </p>
+          <h3>Scope</h3>
+          <p>
+            These notes describe this app’s intended use. Your hosting provider
+            and third-party services may have additional terms. Nothing here
+            limits rights that apply under local law.
+          </p>
+        </section>
+      </div>
+      <div class="settings-footer">
+        PSend 1.0 <span>Preferences stay on this device.</span>
+      </div>
+    </dialog>
+    <dialog
+      id="networkDialog"
+      aria-labelledby="networkTitle"
+      aria-describedby="networkMessage"
+    >
+      <h2 id="networkTitle">P2P connection unavailable</h2>
+      <p id="networkMessage">
+        Your network may block or not support direct P2P connections. A
+        firewall, VPN, or restricted network can prevent the devices from
+        connecting.
+      </p>
+      <p>
+        Try another Wi-Fi network or mobile hotspot, and keep both devices
+        online with PSend open. A timeout can also mean the other device went
+        offline; it does not confirm a network restriction.
+      </p>
+      <div class="dialog-actions">
+        <button class="outlined" id="closeNetwork">Got it</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <template id="third-party-licenses">
+      <pre>
+Redaction.txt
+Copyright 2019 The Redaction Project Authors (https://github.com/jeremymickel/Redaction)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+PeerJS.txt
+Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
+
+(The MIT License)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+&quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+QR-Code-Generator.txt
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre
+      >
+    </template>
+    <script src="js/vendor/peerjs.js"></script>
+    <script src="js/vendor/qrcode.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/ui/theme.js"></script>
+    <script src="js/ui/interface.js"></script>
+    <script src="js/transfer/security.js"></script>
+    <script src="js/transfer/files.js"></script>
+    <script src="js/ui/dialogs.js"></script>
+    <script src="js/transfer/protocol.js"></script>
+    <script src="js/network/connection.js"></script>
+    <script src="js/transfer/send.js"></script>
+    <script src="js/network/pairing.js"></script>
+    <script src="js/ui/settings.js"></script>
+    <script src="js/core/main.js"></script>
+  </body>
+</html>
